@@ -1,0 +1,1558 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI Product Ops — 100 App Research</title>
+    <style>
+        :root {
+            --bg: #07111f;
+            --card: #0d1b2d;
+            --text: #e8f0f7;
+            --muted: #9fb0c3;
+            --line: #20324a;
+            --accent: #6ee7b7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #07111f, #0a1422 45%, #07111f);
+            color: var(--text);
+            font: 14px/1.5 Inter, system-ui, sans-serif
+        }
+
+        .wrap {
+            max-width: 1450px;
+            margin: auto;
+            padding: 36px 28px 80px
+        }
+
+        h1 {
+            font-size: 44px;
+            line-height: 1.05;
+            margin: 0 0 12px;
+            letter-spacing: -1.5px
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 0 0 14px
+        }
+
+        h3 {
+            margin: 0 0 8px
+        }
+
+        p {
+            color: var(--muted)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr .8fr;
+            gap: 20px
+        }
+
+        .panel,
+        .stat,
+        .card {
+            background: rgba(13, 27, 45, .9);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .18)
+        }
+
+        .kicker {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: 12px
+        }
+
+        .headline {
+            font-size: 21px;
+            max-width: 900px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0
+        }
+
+        .stat b {
+            display: block;
+            font-size: 32px
+        }
+
+        .stat span {
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0
+        }
+
+        .card ul {
+            padding-left: 18px;
+            color: var(--muted)
+        }
+
+        .good {
+            color: var(--accent)
+        }
+
+        .section {
+            margin-top: 28px
+        }
+
+        .flow {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            color: var(--muted)
+        }
+
+        .step {
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #0b1828
+        }
+
+        .arrow {
+            color: var(--accent)
+        }
+
+        .tablewrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 1400px;
+            background: #091727
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #10233a;
+            color: #cfe1f2;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        td small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        a {
+            color: #93c5fd;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .pill {
+            display: inline-block;
+            border: 1px solid var(--line);
+            padding: 3px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            white-space: nowrap
+        }
+
+        .ready {
+            border-color: #285e4a;
+            color: #a7f3d0;
+            background: #0c241d
+        }
+
+        .setup {
+            border-color: #6b5123;
+            color: #fde68a;
+            background: #251e0d
+        }
+
+        .outreach {
+            border-color: #6b2c35;
+            color: #fecaca;
+            background: #291319
+        }
+
+        .note {
+            border-left: 3px solid #93c5fd;
+            padding: 10px 14px;
+            background: #0a1a2b;
+            color: #b7c7d8;
+            border-radius: 8px
+        }
+
+        .footer {
+            color: #74879b;
+            font-size: 12px;
+            margin-top: 28px
+        }
+
+        @media(max-width:900px) {
+
+            .hero,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            h1 {
+                font-size: 36px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <section class="hero">
+            <div class="panel">
+                <div class="kicker">AI Product Ops Intern · Take-home</div>
+                <h1>100 apps → one research pipeline</h1>
+                <p class="headline"><b>Headline:</b> API availability is usually not the hardest problem. The recurring
+                    friction is <b class="good">credentialing, approval, commercial access, and scope/review gates</b>.
+                </p>
+                <p>This case study makes the research skimmable, shows the automation boundary, and keeps uncertainty
+                    visible. Each row has an evidence URL and a buildability verdict.</p>
+            </div>
+            <div class="panel">
+                <h2>Decision lens</h2>
+                <ul>
+                    <li><b>Green:</b> self-serve credentials + documented API.</li>
+                    <li><b>Amber:</b> technically buildable but approval/setup can delay launch.</li>
+                    <li><b>Red:</b> enterprise/partner/licensed access or no usable public API.</li>
+                </ul>
+                <div class="note"><b>Trust rule:</b> “has docs” and “can get credentials” are separate research
+                    questions.</div>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat"><b>100</b><span>apps researched</span></div>
+            <div class="stat"><b>69</b><span>self-serve</span></div>
+            <div class="stat"><b>30</b><span>gated</span></div>
+            <div class="stat"><b>68</b><span>toolkit-ready snapshot</span></div>
+        </div>
+
+        <section class="section">
+            <h2>Patterns</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>OAuth + tokens dominate</h3>
+                    <p>Mature SaaS platforms tend to use OAuth2 for multi-tenant access, while private use often exposes
+                        API keys, PATs or workspace tokens.</p>
+                </div>
+                <div class="card">
+                    <h3>Credentialing is the blocker</h3>
+                    <p>Developer tokens, app review, business verification, seller authorization, enterprise
+                        provisioning and paid API plans repeatedly turn an “easy API” into an outreach task.</p>
+                </div>
+                <div class="card">
+                    <h3>MCP is an accelerator, not a prerequisite</h3>
+                    <p>Where a stable API exists, MCP can expose actions to agents. Local CLIs can also become agent
+                        tools without a hosted API.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Agent workflow</h2>
+            <div class="panel">
+                <div class="flow">
+                    <div class="step">1 · Seed 100 apps + official evidence</div><span class="arrow">→</span>
+                    <div class="step">2 · Fetch docs</div><span class="arrow">→</span>
+                    <div class="step">3 · Extract auth/API/access signals</div><span class="arrow">→</span>
+                    <div class="step">4 · Contradiction rules</div><span class="arrow">→</span>
+                    <div class="step">5 · Human review queue</div><span class="arrow">→</span>
+                    <div class="step">6 · Publish</div>
+                </div>
+                <p>The included agent is deliberately conservative: it does not silently fill gaps. In a production
+                    version, I would add Playwright/browser-use for JS-heavy docs, a second independent source for
+                    gating/MCP claims, and an LLM judge constrained to evidence spans.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Verification</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Automated</h3>
+                    <p>Every cited URL is fetched. The agent looks for expected auth, API, gating and MCP signals and
+                        writes a review queue when evidence is missing or contradictory.</p>
+                </div>
+                <div class="card">
+                    <h3>Human</h3>
+                    <p>Prioritize all gated, MCP, and “not directly buildable” rows plus a cross-category sample. Verify
+                        the credential path, not merely the API reference.</p>
+                </div>
+                <div class="card">
+                    <h3>Limitation</h3>
+                    <p>No authenticated developer accounts were used here. Therefore this is a reproducible research
+                        snapshot + verification framework, not a claim that every credential path was live-tested.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>100-app matrix</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>App</th>
+                            <th>What it does</th>
+                            <th>Auth</th>
+                            <th>Access</th>
+                            <th>API surface</th>
+                            <th>MCP</th>
+                            <th>Buildability / blocker</th>
+                            <th>Evidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><b>Salesforce</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST/GraphQL; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Org/admin setup</small></td>
+                            <td><a href='https://developer.salesforce.com/docs/platform/connect-rest-api/guide/intro_using_oauth.html'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><b>HubSpot</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; private token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app/scopes</small></td>
+                            <td><a href='https://developers.hubspot.com/docs/api/oauth-quickstart-guide'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><b>Pipedrive</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App registration</small></td>
+                            <td><a href='https://developers.pipedrive.com/docs/api/v1/' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><b>Attio</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key/token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Scopes/app setup</small></td>
+                            <td><a href='https://developers.attio.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><b>Twenty</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST/GraphQL; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Self-hosting adds setup</small></td>
+                            <td><a href='https://docs.twenty.com/developers' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><b>Podio</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth client</small></td>
+                            <td><a href='https://developers.podio.com/authentication/server_side'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><b>Zoho CRM</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth client</small></td>
+                            <td><a href='https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><b>Close</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth for public apps</small></td>
+                            <td><a href='https://developer.close.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td><b>Copper</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App setup</small></td>
+                            <td><a href='https://developer.copper.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><b>DealCloud</b><small>CRM &amp; Sales</small></td>
+                            <td>CRM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2/token</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>REST; broad</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Enterprise API access</small>
+                            </td>
+                            <td><a href='https://api.docs.dealcloud.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td><b>Zendesk</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API token; legacy Basic</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Global OAuth/app setup</small></td>
+                            <td><a href='https://developer.zendesk.com/documentation/api-basics/authentication/api-tokens-to-oauth/'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td><b>Intercom</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Public OAuth setup</small></td>
+                            <td><a href='https://developers.intercom.com/docs/build-an-integration/learn-more/authentication'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td><b>Freshdesk</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Plan entitlements</small></td>
+                            <td><a href='https://developers.freshdesk.com/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td><b>Front</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App setup</small></td>
+                            <td><a href='https://dev.frontapp.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td><b>Pylon</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>API key/OAuth2</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with onboarding</span><small>Workspace/API
+                                    access</small></td>
+                            <td><a href='https://docs.usepylon.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td><b>LiveAgent</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>API token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Token generation</small></td>
+                            <td><a href='https://www.liveagent.com/features/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td><b>Plain</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>GraphQL/REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Workspace access</small></td>
+                            <td><a href='https://www.plain.com/docs/api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td><b>Help Scout</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app</small></td>
+                            <td><a href='https://developer.helpscout.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td><b>Gorgias</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App/scopes</small></td>
+                            <td><a href='https://developers.gorgias.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td><b>Gladly</b><small>Support &amp; Helpdesk</small></td>
+                            <td>Support platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2/token</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Enterprise access</small>
+                            </td>
+                            <td><a href='https://developer.gladly.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td><b>Slack</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; bot/user tokens</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>Web API + Events; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Workspace/admin approval</small>
+                            </td>
+                            <td><a href='https://api.slack.com/authentication' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td><b>Twilio</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>API key; SID/token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Production verification</small></td>
+                            <td><a href='https://www.twilio.com/docs/iam/api-keys' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td><b>Zoho Cliq</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Developer client</small></td>
+                            <td><a href='https://www.zoho.com/cliq/help/restapi/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>24</td>
+                            <td><b>Lark</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; tenant token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App review/tenant
+                                    authorization</small></td>
+                            <td><a href='https://open.larksuite.com/document/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td><b>Pumble</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2/token</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; limited/medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>API access</small></td>
+                            <td><a href='https://pumble.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>26</td>
+                            <td><b>Discord</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; bot token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + Gateway; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Bot/app install</small></td>
+                            <td><a href='https://discord.com/developers/docs/topics/oauth2' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td><b>Telegram</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>Bot token; MTProto</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>Bot API; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Bot creation</small></td>
+                            <td><a href='https://core.telegram.org/bots/api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>28</td>
+                            <td><b>WhatsApp Business</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>Graph API; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with setup</span><small>Business
+                                    verification</small></td>
+                            <td><a href='https://developers.facebook.com/docs/whatsapp/cloud-api/'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td><b>Aircall</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Account/app setup</small></td>
+                            <td><a href='https://developer.aircall.io/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td><b>Vonage</b><small>Communications</small></td>
+                            <td>Communications platform / service — see official docs for exact product scope.</td>
+                            <td>API key/secret; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Product verification</small></td>
+                            <td><a href='https://developer.vonage.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td><b>Google Ads</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2 + developer token</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST/Google Ads API; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with onboarding</span><small>Developer token
+                                    access</small></td>
+                            <td><a href='https://developers.google.com/google-ads/api/docs/oauth/overview'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>32</td>
+                            <td><b>Meta Ads</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>Graph API; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with review</span><small>App review/business
+                                    permissions</small></td>
+                            <td><a href='https://developers.facebook.com/docs/marketing-apis/' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td><b>LinkedIn Ads</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium/broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with review</span><small>Marketing API
+                                    access</small></td>
+                            <td><a href='https://learn.microsoft.com/en-us/linkedin/marketing/' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>34</td>
+                            <td><b>GoHighLevel</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Agency/app setup</small></td>
+                            <td><a href='https://marketplace.gohighlevel.com/docs/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td><b>Mailchimp</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app</small></td>
+                            <td><a href='https://mailchimp.com/developer/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>36</td>
+                            <td><b>Klaviyo</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Integration setup</small></td>
+                            <td><a href='https://developers.klaviyo.com/en/docs/authenticate_' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td><b>systeme.io</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>API key</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; limited/medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Account/API availability</small>
+                            </td>
+                            <td><a href='https://systeme.io/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>38</td>
+                            <td><b>Pinterest</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App review for some scopes</small>
+                            </td>
+                            <td><a href='https://developers.pinterest.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td><b>Threads</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Meta app/scopes</small></td>
+                            <td><a href='https://developers.facebook.com/docs/threads/' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td><b>SendGrid</b><small>Marketing &amp; Ads</small></td>
+                            <td>Marketing platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Sender verification</small></td>
+                            <td><a href='https://www.twilio.com/docs/sendgrid/api-reference' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>41</td>
+                            <td><b>Shopify</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST legacy + GraphQL; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Public app
+                                    review/distribution</small></td>
+                            <td><a href='https://shopify.dev/docs/apps/build/authentication-authorization'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>42</td>
+                            <td><b>WooCommerce</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>Key/secret; OAuth1</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Store owner keys</small></td>
+                            <td><a href='https://woocommerce.github.io/woocommerce-rest-api-docs/'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>43</td>
+                            <td><b>BigCommerce</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + GraphQL; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App setup</small></td>
+                            <td><a href='https://developer.bigcommerce.com/docs/start/authentication'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>44</td>
+                            <td><b>Salesforce Commerce Cloud</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>REST/OCAPI; broad</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Enterprise
+                                    provisioning</small></td>
+                            <td><a href='https://developer.salesforce.com/docs/commerce' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>45</td>
+                            <td><b>Magento / Adobe Commerce</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth1/OAuth2; integration token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + GraphQL; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Admin credentials</small></td>
+                            <td><a href='https://developer.adobe.com/commerce/webapi/rest/' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>46</td>
+                            <td><b>Squarespace</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Developer app</small></td>
+                            <td><a href='https://developers.squarespace.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>47</td>
+                            <td><b>Ecwid</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App registration</small></td>
+                            <td><a href='https://api-docs.ecwid.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>48</td>
+                            <td><b>Gumroad</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; access token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app</small></td>
+                            <td><a href='https://app.gumroad.com/api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>49</td>
+                            <td><b>Amazon Selling Partner API</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2 + AWS SigV4</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with complex setup</span><small>Seller/vendor
+                                    authorization</small></td>
+                            <td><a href='https://developer-docs.amazon.com/sp-api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td><b>fanbasis</b><small>Ecommerce</small></td>
+                            <td>Ecommerce platform / service — see official docs for exact product scope.</td>
+                            <td>API key/token</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; limited/medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Account/partner access</small>
+                            </td>
+                            <td><a href='https://fanbasis.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>51</td>
+                            <td><b>DataForSEO</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>Basic auth; login/password</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Production usage is paid</small>
+                            </td>
+                            <td><a href='https://docs.dataforseo.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>52</td>
+                            <td><b>SE Ranking</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Qualifying plan</small></td>
+                            <td><a href='https://seranking.com/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>53</td>
+                            <td><b>Ahrefs</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; broad</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Paid API/credits</small></td>
+                            <td><a href='https://ahrefs.com/api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>54</td>
+                            <td><b>MrScraper</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Usage credits</small></td>
+                            <td><a href='https://docs.mrscraper.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>55</td>
+                            <td><b>Apify</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Usage at scale</small></td>
+                            <td><a href='https://docs.apify.com/api/v2' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>56</td>
+                            <td><b>Firecrawl</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Usage limits</small></td>
+                            <td><a href='https://docs.firecrawl.dev/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>57</td>
+                            <td><b>Bright Data</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key/token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Paid production usage</small></td>
+                            <td><a href='https://docs.brightdata.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>58</td>
+                            <td><b>Sherlock</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>CLI; no hosted auth</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>Local CLI; no hosted API</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready as local tool</span><small>No hosted API</small>
+                            </td>
+                            <td><a href='https://github.com/sherlock-project/sherlock' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>59</td>
+                            <td><b>Waterfall.io</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Enterprise/API access</small>
+                            </td>
+                            <td><a href='https://waterfall.io/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>60</td>
+                            <td><b>Clay</b><small>Data / SEO / Scraping</small></td>
+                            <td>Data / SEO / Scraping platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key/OAuth2</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with access</span><small>Plan/API access</small>
+                            </td>
+                            <td><a href='https://clay.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>61</td>
+                            <td><b>GitHub</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2; GitHub App; PAT</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + GraphQL; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Org permissions</small></td>
+                            <td><a href='https://docs.github.com/en/rest/authentication' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>62</td>
+                            <td><b>Vercel</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>Bearer token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Team permissions</small></td>
+                            <td><a href='https://vercel.com/docs/rest-api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>63</td>
+                            <td><b>Netlify</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2; personal token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth/app setup</small></td>
+                            <td><a href='https://docs.netlify.com/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>64</td>
+                            <td><b>Cloudflare</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API token/key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Scoped tokens</small></td>
+                            <td><a href='https://developers.cloudflare.com/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>65</td>
+                            <td><b>Supabase</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key; JWT; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + GraphQL/PostgREST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Project roles</small></td>
+                            <td><a href='https://supabase.com/docs/guides/api' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>66</td>
+                            <td><b>Neo4j</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>Basic; bearer token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>HTTP/Cypher + GraphQL; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>DB credentials</small></td>
+                            <td><a href='https://neo4j.com/docs/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>67</td>
+                            <td><b>Snowflake</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2; key-pair; basic</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>SQL/REST/SDK; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with setup</span><small>Account/admin/network
+                                    policy</small></td>
+                            <td><a href='https://docs.snowflake.com/en/developer-guide/sql-api/authenticating'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>68</td>
+                            <td><b>MongoDB Atlas</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key/secret; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Org/project roles</small></td>
+                            <td><a href='https://www.mongodb.com/docs/atlas/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>69</td>
+                            <td><b>Datadog</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key + app key; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Keys/scopes</small></td>
+                            <td><a href='https://docs.datadoghq.com/api/latest/authentication/' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>70</td>
+                            <td><b>Sentry</b><small>Developer / Infra / Data</small></td>
+                            <td>Developer / Infra / Data platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>Token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Token scopes</small></td>
+                            <td><a href='https://docs.sentry.io/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>71</td>
+                            <td><b>Notion</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; internal token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Workspace approval</small></td>
+                            <td><a href='https://developers.notion.com/docs/authorization' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>72</td>
+                            <td><b>Airtable</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>PAT; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth scopes</small></td>
+                            <td><a href='https://airtable.com/developers/web/api/authentication'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>73</td>
+                            <td><b>Linear</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>GraphQL; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Workspace authorization</small></td>
+                            <td><a href='https://developers.linear.app/docs/graphql/working-with-the-graphql-api'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>74</td>
+                            <td><b>Jira</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API token/basic</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Atlassian app setup</small></td>
+                            <td><a href='https://developer.atlassian.com/cloud/jira/platform/rest/v3/'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>75</td>
+                            <td><b>Asana</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; PAT</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app</small></td>
+                            <td><a href='https://developers.asana.com/docs/authentication' target='_blank'>Evidence
+                                    ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>76</td>
+                            <td><b>Monday.com</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>API token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>GraphQL; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth app</small></td>
+                            <td><a href='https://developer.monday.com/api-reference/docs/authentication'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>77</td>
+                            <td><b>ClickUp</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>API token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth setup</small></td>
+                            <td><a href='https://clickup.com/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>78</td>
+                            <td><b>Coda</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>API token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Token generation</small></td>
+                            <td><a href='https://coda.io/developers/apis/v1' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>79</td>
+                            <td><b>Smartsheet</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>API token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>OAuth registration</small></td>
+                            <td><a href='https://smartsheet.redoc.ly/tag/authentication/' target='_blank'>Evidence ↗</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>80</td>
+                            <td><b>Harvest</b><small>Productivity / PM</small></td>
+                            <td>Productivity / PM platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; personal token</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Developer app</small></td>
+                            <td><a href='https://help.getharvest.com/api-v2/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>81</td>
+                            <td><b>Stripe</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>API key; OAuth2; restricted keys</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; very broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Connect approval for some
+                                    flows</small></td>
+                            <td><a href='https://docs.stripe.com/api/authentication' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>82</td>
+                            <td><b>Plaid</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>client_id + secret; access token; OAuth2</td>
+                            <td><span class='pill ready'>Self-serve + gated production</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with
+                                    onboarding</span><small>Production/institution review</small></td>
+                            <td><a href='https://plaid.com/docs/api/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>83</td>
+                            <td><b>Binance</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>API key + secret; signed requests</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST + WebSocket; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Trading permissions/IP</small></td>
+                            <td><a href='https://developers.binance.com/docs/binance-spot-api-docs/rest-api'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>84</td>
+                            <td><b>Paygent Connect</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>API key/token</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>REST; limited/medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Merchant/gateway
+                                    onboarding</small></td>
+                            <td><a href='https://www.nmi.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>85</td>
+                            <td><b>iPayX</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>API key/token</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>REST; limited</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Product/API access</small></td>
+                            <td><a href='https://ipayx.ai/docs/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>86</td>
+                            <td><b>QuickBooks Online</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Production review/limits</small>
+                            </td>
+                            <td><a href='https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>87</td>
+                            <td><b>Xero</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>App registration/scopes</small></td>
+                            <td><a href='https://developer.xero.com/documentation/guides/oauth2/overview/'
+                                    target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>88</td>
+                            <td><b>Brex</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with approval</span><small>Customer
+                                    eligibility</small></td>
+                            <td><a href='https://developer.brex.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>89</td>
+                            <td><b>Ramp</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>OAuth2; API key</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with approval</span><small>Customer/account
+                                    access</small></td>
+                            <td><a href='https://docs.ramp.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>90</td>
+                            <td><b>PitchBook</b><small>Finance / Fintech</small></td>
+                            <td>Finance / Fintech platform / service — see official docs for exact product scope.</td>
+                            <td>API key/token</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>Research API; enterprise</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>Commercial API
+                                    licensing</small></td>
+                            <td><a href='https://pitchbook.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>91</td>
+                            <td><b>NotebookLM</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>No general public NotebookLM API; enterprise routes</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>No conventional public NotebookLM API</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Not directly toolkit-ready</span><small>Product/API
+                                    separation</small></td>
+                            <td><a href='https://cloud.google.com/gemini' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>92</td>
+                            <td><b>Otter.ai</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2/API access</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with access</span><small>API/MCP/account
+                                    tier</small></td>
+                            <td><a href='https://help.otter.ai/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>93</td>
+                            <td><b>Fathom</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2/API access</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with access</span><small>Developer/API
+                                    access</small></td>
+                            <td><a href='https://fathom.video/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>94</td>
+                            <td><b>Consensus</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2/API</td>
+                            <td><span class='pill outreach'>Gated</span></td>
+                            <td>API; medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill outreach'>Outreach required</span><small>API access</small></td>
+                            <td><a href='https://consensus.app/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>95</td>
+                            <td><b>Reducto</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium/broad</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Usage limits</small></td>
+                            <td><a href='https://reducto.ai/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>96</td>
+                            <td><b>Devin</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key/MCP</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>API/MCP; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with access</span><small>Plan/API access</small>
+                            </td>
+                            <td><a href='https://docs.devin.ai/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>97</td>
+                            <td><b>Higgsfield</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API/CLI token</td>
+                            <td><span class='pill setup'>Gated</span></td>
+                            <td>API/CLI; limited/medium</td>
+                            <td>Needs dedicated verification</td>
+                            <td><span class='pill setup'>Needs validation</span><small>Account-gated access</small></td>
+                            <td><a href='https://higgsfield.ai/cli' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>98</td>
+                            <td><b>Mermaid CLI</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>CLI; no auth</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>Local CLI; no hosted API</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready as local tool</span><small>Execution
+                                    environment</small></td>
+                            <td><a href='https://github.com/mermaid-js/mermaid-cli' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>99</td>
+                            <td><b>YouTube Transcript</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>API key</td>
+                            <td><span class='pill ready'>Self-serve</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready</span><small>Rate limits/plan</small></td>
+                            <td><a href='https://transcriptapi.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                        <tr>
+                            <td>100</td>
+                            <td><b>Grain</b><small>AI / Research / Media</small></td>
+                            <td>AI / Research / Media platform / service — see official docs for exact product scope.
+                            </td>
+                            <td>OAuth2/API</td>
+                            <td><span class='pill ready'>Gated</span></td>
+                            <td>REST; medium</td>
+                            <td>Yes / ecosystem or community</td>
+                            <td><span class='pill ready'>Toolkit-ready with access</span><small>API access/customer
+                                    plan</small></td>
+                            <td><a href='https://grain.com/' target='_blank'>Evidence ↗</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="footer">Research snapshot · 17 Aug 2026 · Official documentation prioritized. Recheck dedicated
+            MCP/access pages before final interview submission.</p>
+    </div>
+</body>
+
+</html>

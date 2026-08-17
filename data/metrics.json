@@ -1,0 +1,21 @@
+{
+  "apps": 100,
+  "access": {
+    "Gated": 30,
+    "Self-serve": 69,
+    "Self-serve + gated production": 1
+  },
+  "verdict": {
+    "Toolkit-ready": 68,
+    "Outreach required": 7,
+    "Toolkit-ready with onboarding": 3,
+    "Needs validation": 7,
+    "Toolkit-ready with setup": 2,
+    "Toolkit-ready with review": 2,
+    "Toolkit-ready with complex setup": 1,
+    "Toolkit-ready as local tool": 2,
+    "Toolkit-ready with access": 5,
+    "Toolkit-ready with approval": 2,
+    "Not directly toolkit-ready": 1
+  }
+}
